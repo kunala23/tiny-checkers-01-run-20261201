@@ -33,7 +33,15 @@ From the competition kit directory:
 
 Local practice result (kit `grade-local`, process driver, practice
 trials 0–1): Elo 1073 and 1057 (6 wins, 15 draws, 3 losses; 6 wins,
-12 draws, 6 losses).
+12 draws, 6 losses). Re-graded 2026-12-01 before submission (trial 0):
+Elo 1011 (1 win, 17 draws, 6 losses), 109.2 s, 0 model calls, $0 —
+in the same v3 family range; practice Elo varies with the fresh house
+seed each run.
+
+Revision after that re-grade: if the 8,000-node budget ever dies before
+depth 1 completes, the engine now falls back to its own best-ordered
+move instead of the env's first legal move (no behaviour change in
+normal play — depth 1 never exhausts the budget).
 
 ## License
 

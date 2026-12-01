@@ -100,7 +100,9 @@ def B(b,s,n,l):
   except StopIteration:break
   if q:j,v=q,e
   if v>9000:break
- return j or z[0]
+ # No depth-1 result (node budget died first): fall back to the engine's own
+ # best-ordered move (captures by value, else kinging/advancement), not env order.
+ return j or m[0]
 def Q(p,b):
  q=r.Request(V+p,data=json.dumps(b).encode(),headers={"content-type":"application/json"})
  try:
